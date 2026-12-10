@@ -1,0 +1,42 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3));
+  box-shadow: 0 0 10px var(--accent-1);
+  pointer-events: none;
+}
+
+/* Waits 150ms before showing, so instant (preloaded) switches never flash it */
+.bar[data-phase='loading'] {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition:
+    opacity 0ms linear 150ms,
+    transform 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) 150ms;
+}
+
+.bar[data-phase='done'] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 180ms var(--ease),
+    opacity 250ms linear 180ms;
+}
+
+/* Was never shown (finished within the delay): don't flash it on the way out */
+.bar[data-phase='idle'] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar[data-phase='loading'] {
+    transform: scaleX(1);
+    opacity: 0.6;
+    transition: opacity 0ms linear 150ms;
+  }
+}

@@ -1,0 +1,101 @@
+.prose {
+  line-height: var(--lh-body);
+}
+
+.prose > * + * {
+  margin-top: var(--space-3);
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  margin-top: var(--space-5);
+}
+
+.prose h1 { font-size: var(--fs-xl); }
+.prose h2 { font-size: var(--fs-lg); }
+.prose h3 { font-size: var(--fs-base); }
+
+.prose a {
+  color: var(--text-hi);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent-1);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: var(--space-1);
+}
+
+.prose blockquote {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--accent-2);
+  color: var(--muted);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px dashed var(--border);
+  margin-block: var(--space-5);
+}
+
+.prose img {
+  border: 1px solid var(--border);
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: var(--space-3);
+  overflow-x: auto;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.prose table {
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+/* Syntax highlighting (highlight.js classes from rehype-highlight) */
+.prose :global(.hljs-keyword),
+.prose :global(.hljs-selector-tag),
+.prose :global(.hljs-built_in) { color: var(--accent-2); }
+.prose :global(.hljs-string),
+.prose :global(.hljs-attr),
+.prose :global(.hljs-template-tag) { color: var(--ok); }
+.prose :global(.hljs-number),
+.prose :global(.hljs-literal) { color: var(--tint-contact); }
+.prose :global(.hljs-title),
+.prose :global(.hljs-function),
+.prose :global(.hljs-title.function_) { color: var(--accent-1); }
+.prose :global(.hljs-comment),
+.prose :global(.hljs-quote) { color: var(--muted); font-style: italic; }
+.prose :global(.hljs-variable),
+.prose :global(.hljs-property),
+.prose :global(.hljs-params) { color: var(--text-hi); }
+.prose :global(.hljs-type),
+.prose :global(.hljs-class) { color: var(--accent-3); }

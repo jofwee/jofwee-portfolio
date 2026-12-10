@@ -1,0 +1,22 @@
+.line {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.prompt {
+  color: var(--muted);
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+.error {
+  color: var(--error);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

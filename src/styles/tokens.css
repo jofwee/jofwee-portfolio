@@ -1,0 +1,101 @@
+/* Design tokens: see plan.md §2 */
+:root {
+  /* colour */
+  --bg: #121416;
+  --bg-raised: #181b1e;
+  --text: #bdc7db;
+  --text-hi: #dae2f1;
+  --muted: #80889c; /* 5.2:1 on --bg, passes WCAG AA for small text */
+  --border: #262a30; /* decorative lines only */
+  --border-strong: #5e6574; /* 3.2:1, for form field outlines (WCAG 1.4.11) */
+  --accent-1: #7aa2f7;
+  --accent-2: #bb9af7;
+  --accent-3: #2ac3de; /* cyan: newest contributions */
+  --error: #f7768e;
+  --ok: #9ece6a;
+  --dot: #9aa5bd;
+  --backdrop: rgb(10 11 12 / 0.6);
+
+  /* Background dot tint per page (see DotField) */
+  --tint-home: var(--dot);
+  --tint-about: #9ece6a;
+  --tint-projects: var(--accent-1);
+  --tint-blog: var(--accent-2);
+  --tint-contact: #ff9e64;
+  --tint-guestbook: var(--accent-3);
+
+  /* type */
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  /* Scale measured from refact0r.dev: body 18px, nav 22px, h2 32px, h1 48px */
+  --fs-xs: 0.8125rem; /* 13px: tags, fine print */
+  --fs-sm: 0.9375rem; /* 15px: labels, dates, meta */
+  --fs-base: 1.125rem; /* 18px: body */
+  --fs-lg: clamp(1.125rem, 0.9rem + 1vw, 1.375rem); /* 22px: nav, lede */
+  --fs-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2rem); /* 32px: section headings */
+  --fs-xl: clamp(2.25rem, 1.6rem + 2.6vw, 3rem); /* 48px: page titles */
+  --fs-hero: clamp(2.5rem, 6vw, 3.75rem);
+  --lh-body: 1.75;
+
+  /* spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  /* layout */
+  --content-width: 848px; /* 800px of text + 24px padding each side */
+  --gutter: 1.5rem; /* page edge padding; the header uses it at full width */
+  --radius: 0;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
+
+/* ── Themes ─────────────────────────────────────────────────
+   Set by data-theme on <html> (see useTheme / index.html).
+   Every text colour is checked for 4.5:1 on --bg and --bg-raised;
+   --border-strong for 3:1. */
+
+[data-theme='gruvbox'] {
+  color-scheme: dark;
+  --bg: #1d2021;
+  --bg-raised: #282828;
+  --text: #d5c4a1;
+  --text-hi: #fbf1c7;
+  --muted: #a89984;
+  --border: #32302f;
+  --border-strong: #7c6f64;
+  --accent-1: #83a598;
+  --accent-2: #d3869b;
+  --accent-3: #8ec07c;
+  --error: #fe6f5e;
+  --ok: #b8bb26;
+  --dot: #a89984;
+  --backdrop: rgb(20 20 20 / 0.6);
+  --tint-about: #b8bb26;
+  --tint-contact: #fe8019;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f2ee;
+  --bg-raised: #ebe8e2;
+  --text: #2e3440;
+  --text-hi: #11151c;
+  --muted: #5a616d;
+  --border: #dcd8cf;
+  --border-strong: #7d828c;
+  --accent-1: #2f5fd0;
+  --accent-2: #6c43c8;
+  --accent-3: #0f7f99;
+  --error: #b52a43;
+  --ok: #356b1a;
+  --dot: #4c5260;
+  --backdrop: rgb(40 40 40 / 0.35);
+  --tint-about: #356b1a;
+  --tint-contact: #b8530f;
+}

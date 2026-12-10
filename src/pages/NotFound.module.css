@@ -1,0 +1,9 @@
+.term {
+  margin-bottom: var(--space-4);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.error {
+  color: var(--error);
+}

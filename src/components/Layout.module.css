@@ -1,0 +1,82 @@
+/* Spans the whole window: logo at the left edge, nav at the right edge */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-5) clamp(var(--gutter), 4vw, 4rem) var(--space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
+  color: var(--text-hi);
+}
+
+.headerRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) clamp(var(--space-3), 3vw, var(--space-5));
+}
+
+.nav {
+  font-size: var(--fs-lg);
+}
+
+.main {
+  min-height: calc(100dvh - 12rem);
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.mainHome {
+  min-height: 100dvh;
+}
+
+/* main is focused programmatically after navigation; it's a container, not a control */
+.main:focus,
+.mainHome:focus {
+  outline: none;
+}
+
+/* Page enter: short fade + rise. Turned off by the reduced-motion rule in global.css. */
+.page {
+  animation: page-in 320ms var(--ease) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: var(--space-3);
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

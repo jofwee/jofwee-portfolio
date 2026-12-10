@@ -1,0 +1,19 @@
+.title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-5);
+}
+
+.cursor {
+  color: var(--accent-1);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.count {
+  color: var(--muted);
+}

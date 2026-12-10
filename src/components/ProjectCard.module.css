@@ -1,0 +1,75 @@
+.card {
+  display: block;
+  color: var(--text);
+}
+
+.thumb {
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 400ms var(--ease);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-3);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 12px 12px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
+  color: var(--muted);
+  text-align: center;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: var(--fs-base);
+}
+
+.arrow {
+  white-space: nowrap; /* keep "->" in one piece when the title wraps */
+  color: var(--muted);
+  transition:
+    transform var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.description {
+  font-size: var(--fs-sm);
+}
+
+.tags {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.card:hover .thumb,
+.card:focus-visible .thumb {
+  border-color: var(--muted);
+}
+
+.card:hover .thumb img {
+  transform: scale(1.02);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  color: var(--accent-1);
+  transform: translateX(4px);
+}

@@ -1,0 +1,40 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) clamp(var(--space-3), 3vw, var(--space-5));
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center; /* not baseline: the overflow-hidden arrow would shift it */
+  font-family: var(--font-mono);
+}
+
+/* The arrow takes no space until shown, then slides in */
+.arrow {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap; /* otherwise "-" and ">" wrap onto two lines at zero width */
+  opacity: 0;
+  color: var(--accent-1);
+  transform: translateX(-6px);
+  transition:
+    max-width var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow,
+.active .arrow {
+  max-width: 2.5ch;
+  opacity: 1;
+  transform: none;
+}
+
+.active {
+  color: var(--text-hi);
+}

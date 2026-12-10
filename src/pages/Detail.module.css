@@ -1,0 +1,39 @@
+/* Shared by project and blog post pages */
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.back:hover {
+  color: var(--accent-1);
+}
+
+.lede {
+  font-size: var(--fs-lg);
+  color: var(--text-hi);
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-3);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.hero {
+  width: 100%;
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--border);
+}

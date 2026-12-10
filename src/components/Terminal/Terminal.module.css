@@ -1,0 +1,146 @@
+.dialog {
+  width: min(720px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(3px);
+}
+
+.dialog[open] .panel {
+  animation: term-in 180ms var(--ease) both;
+}
+
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.esc {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.esc:hover {
+  color: var(--accent-1);
+}
+
+.output {
+  flex: 1;
+  min-height: 8rem;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-3) 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-hi);
+  caret-color: var(--accent-1);
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.prompt {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  color: var(--accent-1);
+}
+
+/* Nav hint button */
+.hint {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.hint:hover {
+  color: var(--accent-1);
+  border-color: var(--accent-1);
+}
+
+.hintTouch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hintKeys {
+    display: none;
+  }
+
+  .hintTouch {
+    display: inline;
+  }
+}
+
+/* Line kinds */
+.lineInput {
+  color: var(--text-hi);
+}
+
+.lineOutput {
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+}

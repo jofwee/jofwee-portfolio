@@ -1,0 +1,31 @@
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+}
+
+.label {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.arrow {
+  color: var(--muted);
+  transition:
+    transform var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.link:hover .label,
+.link:focus-visible .label {
+  text-decoration-color: var(--muted);
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+  color: var(--accent-1);
+  transform: translateX(4px);
+}

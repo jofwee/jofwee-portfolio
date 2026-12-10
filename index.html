@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jofwee</title>
+    <meta name="description" content="jofwee (Jeoffrey Delos Reyes): web apps, desktop tools and automation. Open for commissions." />
+    <meta name="author" content="Jeoffrey Delos Reyes" />
+    <meta name="theme-color" content="#121416" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Apply the saved theme before first paint (no flash). Keep names in sync with src/hooks/useTheme.ts
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'gruvbox' || t === 'light') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Link previews (Discord, Facebook, LinkedIn, X). Image URLs must be absolute: set VITE_SITE_URL in .env -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="jofwee" />
+    <meta property="og:title" content="jofwee" />
+    <meta property="og:description" content="web apps, desktop tools and automation. open for commissions." />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="jofwee: web apps, desktop tools and automation" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: monospace; color: #bdc7db">
+        jofwee: this site needs javascript. reach me at jofetrinidad@gmail.com
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
