@@ -31,6 +31,14 @@ export default function Layout() {
   // Hovering or focusing a link starts loading that page
   useEffect(() => listenForIntent(), [])
 
+  // Each page names itself as the canonical address (index.html starts with the home page's)
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!link) return
+    const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/'
+    link.href = new URL(path, link.href).href
+  }, [pathname])
+
   // Text types in and boxes rise as they scroll into view. On page switches the on-screen
   // text types in too (the page entrance); the page the site opened on is left to the load intro
   useScrollReveal(mainRef, pathname, pathname !== introPath)

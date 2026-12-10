@@ -5,6 +5,7 @@ import type { Project } from '../lib/types'
  * Edit here and redeploy. Screenshots go in public/img/projects/<slug>/:
  *   cover.webp            the card's thumbnail (16:9)
  *   01-....webp, 02-...   the scrolling strip on the project's page, in order (16:9, e.g. 1440x810)
+ * then run `python scripts/resize_images.py` to make the smaller copies phones load (01-home-800.webp, ...).
  *
  *   kind                  'project' or 'commission': which section it's listed under
  *   description           the one-liner on the card and under the title

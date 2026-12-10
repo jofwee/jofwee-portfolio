@@ -2,6 +2,7 @@ import { preload } from '../hooks/useAsync'
 import { projects } from '../content/projects'
 import { getContributions, getGuestbook, getPost, getPosts } from './queries'
 import { site } from './site'
+import { SIZES, srcSetFor } from './images'
 import type { Project } from './types'
 
 // Code-split pages: the same import() is used by React.lazy in App.tsx, so it only downloads once
@@ -12,11 +13,16 @@ export const loadPost = () => import('../pages/Post')
 const images = new Map<string, Promise<void>>()
 
 /** Downloads and decodes an image, so an <img> with the same src shows at once. Never throws. */
-function preloadImage(src: string): Promise<void> {
+function preloadImage(src: string, sizes: string): Promise<void> {
   let p = images.get(src)
   if (!p) {
     const img = new Image()
     img.decoding = 'async'
+    const srcset = srcSetFor(src)
+    if (srcset) {
+      img.sizes = sizes
+      img.srcset = srcset
+    }
     img.src = src
     p = img.decode().catch(() => undefined)
     images.set(src, p)
@@ -24,8 +30,10 @@ function preloadImage(src: string): Promise<void> {
   return p
 }
 
-const preloadImages = (srcs: (string | null | undefined)[]) =>
-  Promise.all([...new Set(srcs.filter((s): s is string => !!s))].map(preloadImage)).then(() => undefined)
+const preloadImages = (srcs: (string | null | undefined)[], sizes: string) =>
+  Promise.all([...new Set(srcs.filter((s): s is string => !!s))].map((s) => preloadImage(s, sizes))).then(
+    () => undefined,
+  )
 
 /** What a project page shows on arrival: the centred screenshot and the two peeking beside it */
 function firstScreen(p: Project | undefined): (string | null)[] {
@@ -54,9 +62,9 @@ export function preloadPath(pathname: string): Promise<void> {
       break
     case 'projects':
       if (slug) {
-        jobs.push(loadProjectDetail(), preloadImages(firstScreen(projects.find((p) => p.slug === slug))))
+        jobs.push(loadProjectDetail(), preloadImages(firstScreen(projects.find((p) => p.slug === slug)), SIZES.gallery))
       } else {
-        jobs.push(preloadImages(projects.slice(0, FIRST_CARDS).map((p) => p.thumbnail)))
+        jobs.push(preloadImages(projects.slice(0, FIRST_CARDS).map((p) => p.thumbnail), SIZES.card))
       }
       break
     case 'blog':

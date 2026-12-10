@@ -11,6 +11,8 @@ type Props = {
 }
 
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to)
+// Files in /public (e.g. the résumé PDF) aren't pages: the router would show its 404 for them
+const isFile = (to: string) => /^\/[^?#]*\.[a-z0-9]+$/i.test(to)
 
 /** Link that shows a "->" arrow, which slides right on hover. */
 export default function ArrowLink({ to, children, className = '' }: Props) {
@@ -26,8 +28,8 @@ export default function ArrowLink({ to, children, className = '' }: Props) {
   )
   const cls = `${styles.link} ${className}`
 
-  if (isExternal(to)) {
-    const newTab = to.startsWith('http')
+  if (isExternal(to) || isFile(to)) {
+    const newTab = to.startsWith('http') || isFile(to)
     return (
       <a href={to} className={cls} {...(newTab && { target: '_blank', rel: 'noopener noreferrer' })}>
         {content}

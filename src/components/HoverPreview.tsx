@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import type { ProjectSummary } from '../lib/types'
+import { SIZES, srcSetFor } from '../lib/images'
 import styles from './HoverPreview.module.css'
 
 const LERP = 0.18 // 0..1, how quickly the preview catches up with the cursor
@@ -64,7 +65,7 @@ export default function HoverPreview({ project }: { project: ProjectSummary | nu
     <div ref={ref} className={`${styles.preview} ${project ? styles.visible : ''}`} aria-hidden="true">
       {shown &&
         (shown.thumbnail ? (
-          <img src={shown.thumbnail} alt="" />
+          <img src={shown.thumbnail} srcSet={srcSetFor(shown.thumbnail)} sizes={SIZES.preview} alt="" />
         ) : (
           <span className={styles.placeholder}>{shown.title}</span>
         ))}

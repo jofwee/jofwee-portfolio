@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { SIZES, srcSetFor } from '../lib/images'
 import styles from './Gallery.module.css'
 
 type Props = {
@@ -115,6 +116,8 @@ export default function Gallery({ images, label }: Props) {
             <div key={k} className={styles.slide} aria-hidden={copy || undefined} data-reveal-skip>
               <img
                 src={src}
+                srcSet={srcSetFor(src)}
+                sizes={SIZES.gallery}
                 alt={copy ? '' : `${label}, screenshot ${i + 1} of ${n}`}
                 loading={i < 2 || i === n - 1 ? 'eager' : 'lazy'}
                 draggable={false}

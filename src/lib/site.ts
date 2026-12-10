@@ -26,14 +26,14 @@ export const site = {
   status: 'open for commissions',
   /** GitHub username for the contributions graph on /about. Set to '' to hide it. */
   github: 'jofwee',
-  intro: "hey there! i'm jofwee. i like building things that are both functional and beautiful.",
+  intro: "hey there! i'm jofwee. i like building and developing stuff.",
 
   nav: [
     { to: '/about', label: 'about' },
     { to: '/projects', label: 'projects' },
     { to: '/blog', label: 'blog' },
-    { to: '/contact', label: 'contact' },
     { to: '/guestbook', label: 'guestbook' },
+    { to: '/contact', label: 'contact' },
   ],
 
   about: {

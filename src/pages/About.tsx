@@ -34,7 +34,7 @@ export default function About() {
           </div>
           {photo && (
             <figure className={styles.photoFigure}>
-              <img className={styles.photo} src={photo} alt={site.about.photoAlt} width={640} height={800} decoding="async" />
+              <img className={styles.photo} src={photo} alt={site.about.photoAlt} width={480} height={600} decoding="async" />
               <figcaption className={styles.photoCaption}>~/me.webp</figcaption>
             </figure>
           )}
