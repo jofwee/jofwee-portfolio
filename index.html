@@ -15,6 +15,27 @@
         if (t === 'gruvbox' || t === 'light') document.documentElement.dataset.theme = t
       } catch (e) {}
     </script>
+    <script>
+      // Opened straight on a blog post: ask Supabase for it now, while the main script is still
+      // downloading. getPost (src/lib/queries.ts) uses this answer instead of asking again.
+      try {
+        var m = location.pathname.match(/^\/blog\/([^/]+)\/?$/)
+        if (m && window.fetch) {
+          var s = decodeURIComponent(m[1]), u = '%VITE_SUPABASE_URL%', k = '%VITE_SUPABASE_ANON_KEY%'
+          window.__post = {
+            slug: s,
+            rows: fetch(
+              u.replace(/\/$/, '') + '/rest/v1/posts?select=id,slug,title,summary,body,published_at,created_at&slug=eq.' + encodeURIComponent(s),
+              { headers: { apikey: k, Authorization: 'Bearer ' + k } },
+            ).then(function (r) {
+              if (!r.ok) throw new Error('post ' + r.status)
+              return r.json()
+            }),
+          }
+          window.__post.rows.catch(function () {}) // getPost asks again if this fails
+        }
+      } catch (e) {}
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

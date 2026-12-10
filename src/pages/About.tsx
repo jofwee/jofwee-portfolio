@@ -4,6 +4,25 @@ import PageTitle from '../components/PageTitle'
 import { site } from '../lib/site'
 import styles from './About.module.css'
 
+// Colophon: the palette swatches read the theme's own colour variables, so they follow the theme switch.
+// Dark labels on the light swatches and light labels on the dark ones, in every theme.
+const PALETTE: { name: string; label: 'dark' | 'light' }[] = [
+  { name: 'bg', label: 'light' },
+  { name: 'bg-raised', label: 'light' },
+  { name: 'border', label: 'light' },
+  { name: 'muted', label: 'dark' },
+  { name: 'text', label: 'dark' },
+  { name: 'text-hi', label: 'dark' },
+  { name: 'accent-1', label: 'dark' },
+  { name: 'accent-2', label: 'dark' },
+  { name: 'accent-3', label: 'dark' },
+]
+const STACK = ['react', 'vite', 'react router', 'supabase', 'vercel']
+const FONTS = [
+  { name: 'space mono', font: 'var(--font-mono)' },
+  { name: 'space grotesk', font: 'var(--font-sans)' },
+]
+
 export default function About() {
   const { bio, currently, skills, timeline, resume, photo } = site.about
 
@@ -97,6 +116,40 @@ export default function About() {
           <ArrowLink to={resume}>résumé.pdf</ArrowLink>
         </section>
       )}
+
+      <section className={styles.section} aria-labelledby="colophon">
+        <h2 id="colophon" className={styles.heading}>
+          colophon
+        </h2>
+        {site.repo && (
+          <p className={styles.colophonLine}>
+            <ArrowLink to={site.repo}>github repo</ArrowLink>
+          </p>
+        )}
+        <p className={styles.colophonLine}>
+          <span className="muted">stack -&gt;</span> {STACK.join(' / ')}
+        </p>
+        <p className={styles.colophonLine}>
+          <span className="muted">fonts -&gt;</span>{' '}
+          {FONTS.map((f, i) => (
+            <span key={f.name}>
+              {i > 0 && ' / '}
+              <span style={{ fontFamily: f.font }}>{f.name}</span>
+            </span>
+          ))}
+        </p>
+        <ul className={styles.palette} aria-label="colour palette of the current theme" data-reveal="stagger" data-reveal-step="35">
+          {PALETTE.map(({ name, label }) => (
+            <li
+              key={name}
+              className={`${styles.swatch} ${label === 'dark' ? styles.labelDark : styles.labelLight}`}
+              style={{ background: `var(--${name})` }}
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   )
 }

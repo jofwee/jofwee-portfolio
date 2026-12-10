@@ -162,3 +162,44 @@
     gap: var(--space-1);
   }
 }
+
+/* Colophon */
+.colophonLine {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-2);
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.swatch {
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+/* Swatch labels: the theme's background on its light colours, its text on its dark ones.
+   The light theme's swatches are dark, and its own background is too soft on accent-3, so white there. */
+.labelDark {
+  color: var(--bg);
+}
+
+.labelLight {
+  color: var(--text);
+}
+
+:global([data-theme='light']) .labelDark {
+  color: #fff;
+}

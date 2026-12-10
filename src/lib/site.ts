@@ -26,6 +26,7 @@ export const site = {
   status: 'open for commissions',
   /** GitHub username for the contributions graph on /about. Set to '' to hide it. */
   github: 'jofwee',
+  repo: 'https://github.com/jofwee/jofwee-portfolio', // colophon link on the about page
   intro: "hey there! i'm jofwee. i like building and developing stuff.",
 
   nav: [

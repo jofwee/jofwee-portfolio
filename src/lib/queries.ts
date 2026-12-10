@@ -20,6 +20,17 @@ export async function getPosts(): Promise<PostSummary[]> {
 
 /** Null when no published post has this slug. */
 export async function getPost(slug: string): Promise<Post | null> {
+  // index.html starts fetching the post the site was opened on; use that answer once
+  const early = (window as { __post?: { slug: string; rows: Promise<Omit<Post, 'reading_minutes'>[]> } }).__post
+  if (early?.slug === slug) {
+    delete (window as { __post?: unknown }).__post
+    try {
+      const [row] = await early.rows
+      return row ? { ...row, reading_minutes: minutesToRead(row.body) } : null
+    } catch {
+      // fall through and ask again
+    }
+  }
   const { data, error } = await db()
     .from('posts')
     .select('id, slug, title, summary, body, published_at, created_at')
