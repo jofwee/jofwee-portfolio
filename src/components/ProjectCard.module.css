@@ -4,7 +4,7 @@
 }
 
 .thumb {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   margin-bottom: var(--space-3);
   overflow: hidden;
   border: 1px solid var(--border);

@@ -12,7 +12,7 @@ export default function ProjectList({ projects }: { projects: ProjectSummary[] }
     <>
       <ul className={styles.list} onPointerLeave={() => setActive(null)}>
         {projects.map((p) => (
-          <li key={p.id}>
+          <li key={p.slug}>
             <Link to={`/projects/${p.slug}`} className={styles.row} onPointerEnter={() => setActive(p)}>
               <span className={styles.title}>
                 {p.title}

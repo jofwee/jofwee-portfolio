@@ -3,11 +3,16 @@ import PageTitle from '../components/PageTitle'
 import ProjectCard from '../components/ProjectCard'
 import ProjectList from '../components/ProjectList'
 import Status from '../components/Status'
-import { useAsync } from '../hooks/useAsync'
-import { getProjects } from '../lib/queries'
+import { projects } from '../content/projects'
+import type { ProjectKind, ProjectSummary } from '../lib/types'
 import styles from './Projects.module.css'
 
 type View = 'grid' | 'list'
+
+const SECTIONS: { kind: ProjectKind; heading: string }[] = [
+  { kind: 'project', heading: 'projects' },
+  { kind: 'commission', heading: 'commissions' },
+]
 const VIEW_KEY = 'projects-view'
 
 const savedView = (): View => {
@@ -19,7 +24,6 @@ const savedView = (): View => {
 }
 
 export default function Projects() {
-  const state = useAsync('projects', getProjects)
   const [view, setView] = useState<View>(savedView)
 
   const choose = (v: View) => {
@@ -34,7 +38,7 @@ export default function Projects() {
   return (
     <>
       <div className={styles.head}>
-        <PageTitle count={state.status === 'success' ? state.data.length : undefined}>projects</PageTitle>
+        <PageTitle count={projects.length}>projects</PageTitle>
         <div className={styles.toggle} role="group" aria-label="layout">
           {(['grid', 'list'] as const).map((v) => (
             <button
@@ -50,22 +54,36 @@ export default function Projects() {
         </div>
       </div>
 
-      {state.status === 'loading' && <Status kind="loading" label="ls ./projects" />}
-      {state.status === 'error' && <Status kind="error" error={state.error} />}
-      {state.status === 'success' &&
-        (state.data.length === 0 ? (
-          <Status kind="empty" label="no projects yet" />
-        ) : view === 'list' ? (
-          <ProjectList projects={state.data} />
-        ) : (
-          <ul className={styles.grid} data-reveal="stagger" data-reveal-step="90">
-            {state.data.map((p) => (
-              <li key={p.id}>
-                <ProjectCard project={p} />
-              </li>
-            ))}
-          </ul>
-        ))}
+      {projects.length === 0 ? (
+        <Status kind="empty" label="no projects yet" />
+      ) : (
+        SECTIONS.map(({ kind, heading }) => {
+          const items = projects.filter((p) => p.kind === kind)
+          if (items.length === 0) return null
+          return (
+            <section key={kind} className={styles.section} aria-labelledby={`section-${kind}`}>
+              <h2 id={`section-${kind}`} className={styles.sectionHeading}>
+                {heading}
+                <span className={styles.count}>[{items.length}]</span>
+              </h2>
+              <Items items={items} view={view} />
+            </section>
+          )
+        })
+      )}
     </>
+  )
+}
+
+function Items({ items, view }: { items: ProjectSummary[]; view: View }) {
+  if (view === 'list') return <ProjectList projects={items} />
+  return (
+    <ul className={styles.grid} data-reveal="stagger" data-reveal-step="90">
+      {items.map((p) => (
+        <li key={p.slug}>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
   )
 }

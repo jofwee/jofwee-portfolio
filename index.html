@@ -19,6 +19,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <!-- data pages fetch from Supabase: open that connection while the script is still loading -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <!-- The two fonts used above the fold, fetched with the page instead of after the CSS:
+         when they arrive late, the fallback font gets swapped out and the layout jumps -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2" />
 
     <!-- Link previews (Discord, Facebook, LinkedIn, X). Image URLs must be absolute: set VITE_SITE_URL in .env -->
     <meta property="og:type" content="website" />
@@ -34,6 +40,26 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Load intro: hide the page's text from the very first paint, so it never shows and then
+      // vanishes before the letters drop in. LoadIntro (src/components/Intro) takes this over.
+      // Safety net: if the app never starts the intro, show the text anyway after 3s.
+      try {
+        if (window.CSS && CSS.highlights && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var r = new Range()
+          r.selectNodeContents(document.body)
+          CSS.highlights.set('intro-hidden', new Highlight(r))
+          var root = document.documentElement
+          root.setAttribute('data-intro', '') // also hides the scrollbar (global.css)
+          setTimeout(function () {
+            if (!window.__introTaken) {
+              root.removeAttribute('data-intro')
+              CSS.highlights.delete('intro-hidden')
+            }
+          }, 3000)
+        }
+      } catch (e) {}
+    </script>
     <noscript>
       <p style="padding: 2rem; font-family: monospace; color: #bdc7db">
         jofwee: this site needs javascript. reach me at jofetrinidad@gmail.com

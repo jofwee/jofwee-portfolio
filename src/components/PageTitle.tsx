@@ -18,11 +18,16 @@ export default function PageTitle({ children, count }: Props) {
   }, [children])
 
   return (
-    <h1 className={styles.title} aria-label={count === undefined ? children : `${children} (${count})`}>
+    <h1 className={styles.title} data-intro-skip aria-label={count === undefined ? children : `${children} (${count})`}>
+      {/* The whole title is laid out from the start, the untyped rest invisible, so typing never
+          rewraps the heading and shifts the page below it (it did on phones, for long titles) */}
       <span aria-hidden="true">
         {shown}
         {!done && <span className={styles.cursor}>_</span>}
-        {done && count !== undefined && <span className={styles.count}>[{count}]</span>}
+        {!done && <span className={styles.pending}>{children.slice(shown.length)}</span>}
+        {count !== undefined && (
+          <span className={done ? styles.count : `${styles.count} ${styles.pending}`}>[{count}]</span>
+        )}
       </span>
     </h1>
   )

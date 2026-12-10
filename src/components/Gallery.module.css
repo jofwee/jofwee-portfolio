@@ -1,0 +1,109 @@
+/* Full-width screenshot strip (reference: 70%-wide slides, 1.5rem either side, neighbours peeking) */
+.gallery {
+  position: relative;
+  margin-block: var(--space-5);
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  /* centres the first and last slides: (100% - 70%) / 2, minus the slide's own side margin */
+  padding-inline: calc(15% - 1.5rem);
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:focus-visible {
+  outline: 1px dashed var(--accent-1);
+  outline-offset: -1px;
+}
+
+.slide {
+  /* The padded track is exactly one slide plus its margins wide, so this is 70% of the window */
+  flex: 0 0 calc(100% - 3rem);
+  min-width: 0;
+  max-width: 80rem;
+  margin-inline: 1.5rem;
+  scroll-snap-align: center;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  user-select: none;
+}
+
+/* The areas beside the centred slide step one screenshot */
+.side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(15% - 3rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+
+.side:disabled {
+  visibility: hidden;
+}
+
+.side span {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--border);
+  background: var(--bg-raised);
+  color: var(--text-hi);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 2.75rem;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.side:hover span,
+.side:focus-visible span {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.side:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 850px) {
+  .track {
+    padding-inline: 0;
+  }
+
+  .side {
+    width: 20%;
+  }
+
+  .side span {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+}

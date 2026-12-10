@@ -12,7 +12,7 @@
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",
-    "@supabase/supabase-js": "^2.120.0",
+    "@supabase/postgrest-js": "^2.120.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",

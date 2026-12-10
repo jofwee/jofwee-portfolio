@@ -3,7 +3,14 @@
   margin-bottom: var(--space-5);
 }
 
+.pending {
+  visibility: hidden;
+}
+
+/* Zero width: the cursor overhangs the next letter's (invisible) space instead of adding its own */
 .cursor {
+  display: inline-block;
+  width: 0;
   color: var(--accent-1);
   animation: blink 0.9s steps(1) infinite;
 }

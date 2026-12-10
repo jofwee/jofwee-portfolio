@@ -28,6 +28,12 @@ function request<T>(key: string, fn: () => Promise<T>): Promise<T> {
   return p
 }
 
+/** The data for `key`: from the cache, the request already on its way, or a new one. */
+export function load<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  if (cache.has(key)) return Promise.resolve(cache.get(key) as T)
+  return request(key, fn)
+}
+
 /** Starts loading `key` ahead of time (see lib/preload.ts). Never throws. */
 export function preload<T>(key: string, fn: () => Promise<T>): Promise<void> {
   if (cache.has(key)) return Promise.resolve()
@@ -45,11 +51,17 @@ export function useAsync<T>(key: string, fn: () => Promise<T>): AsyncState<T> {
   const [result, setResult] = useState<{ key: string; state: AsyncState<T> } | null>(null)
 
   useEffect(() => {
-    if (cache.has(key)) return
     let alive = true
-    request(key, fn).then(
+    // Always subscribe, even if the data is already cached: it may have landed between this
+    // render (which showed "loading") and this effect, and the page has to re-render with it.
+    // (Skipping cached keys here left pages stuck on their loading line after a refresh.)
+    load(key, fn).then(
       (data) => {
-        if (alive) setResult({ key, state: { status: 'success', data } })
+        if (!alive) return
+        // Keep the same object if this result is already set, so React can skip the update
+        setResult((prev) =>
+          prev?.key === key && prev.state.status === 'success' ? prev : { key, state: { status: 'success', data } },
+        )
       },
       (error: unknown) => {
         const err = error instanceof Error ? error : new Error(String((error as { message?: string })?.message ?? error))

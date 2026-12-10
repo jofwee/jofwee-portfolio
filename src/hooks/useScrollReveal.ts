@@ -35,14 +35,18 @@ type Typing = {
   duration: number
 }
 
-export function useScrollReveal(rootRef: RefObject<HTMLElement | null>, key: string) {
+/**
+ * @param onScreenToo  Also animate what's on screen when the page appears (page switches).
+ *                     Off for the page the site loads on, where the load intro is the entrance.
+ */
+export function useScrollReveal(rootRef: RefObject<HTMLElement | null>, key: string, onScreenToo = false) {
   useLayoutEffect(() => {
     const root = rootRef.current
     if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const canType = supportsHighlights()
-    const hidden = canType ? new Highlight() : null
-    const cursor = canType ? new Highlight() : null
+    let hidden = canType ? new Highlight() : null
+    let cursor = canType ? new Highlight() : null
     if (hidden && cursor) {
       CSS.highlights.set('reveal-hidden', hidden)
       CSS.highlights.set('reveal-cursor', cursor)
@@ -109,10 +113,14 @@ export function useScrollReveal(rootRef: RefObject<HTMLElement | null>, key: str
       }
 
       raf = typing.size ? requestAnimationFrame(tick) : 0
-      if (!raf) {
-        // idle: keep only what's still waiting to scroll in
-        hidden?.clear()
-        for (const r of pendingRanges.values()) hidden?.add(r)
+      if (!raf && hidden && cursor) {
+        // Idle: keep only what's still waiting to scroll in, and no cursor. Swapped in as fresh
+        // highlights: Chrome doesn't always repaint when one is only emptied, which could leave
+        // the last letters hidden or a cursor block stuck on screen.
+        hidden = new Highlight(...pendingRanges.values())
+        cursor = new Highlight()
+        CSS.highlights.set('reveal-hidden', hidden)
+        CSS.highlights.set('reveal-cursor', cursor)
       }
     }
 
@@ -177,7 +185,7 @@ export function useScrollReveal(rootRef: RefObject<HTMLElement | null>, key: str
       for (const el of root.querySelectorAll<HTMLElement>(BOX)) {
         if (seen.has(el)) continue
         seen.add(el)
-        if (el.closest(BOX_SKIP) || (initial && !belowFold(el))) continue
+        if (el.closest(BOX_SKIP) || (initial && !onScreenToo && !belowFold(el))) continue
         el.dataset.revealState = 'hidden'
         io.observe(el)
       }
@@ -190,7 +198,7 @@ export function useScrollReveal(rootRef: RefObject<HTMLElement | null>, key: str
         if (!isTextTarget(el)) continue
         const outer = el.parentElement?.closest(TEXT)
         if (outer && root.contains(outer) && isTextTarget(outer)) continue
-        if (initial && !belowFold(el)) continue
+        if (initial && !onScreenToo && !belowFold(el)) continue
         const r = new Range()
         r.selectNodeContents(el)
         pendingRanges.set(el, r)
@@ -214,5 +222,5 @@ export function useScrollReveal(rootRef: RefObject<HTMLElement | null>, key: str
         CSS.highlights.delete('reveal-cursor')
       }
     }
-  }, [rootRef, key])
+  }, [rootRef, key, onScreenToo])
 }

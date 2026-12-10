@@ -1,5 +1,6 @@
 import { site } from './site'
 import { startMatrix } from '../components/dotfieldEvents'
+import { replayIntro } from '../components/Intro/events'
 import { THEMES, getTheme, isTheme, setTheme } from '../hooks/useTheme'
 
 export type Line = { kind: 'input' | 'output' | 'error' | 'muted'; text: string }
@@ -113,6 +114,17 @@ export const commands: Record<string, Command> = {
       if (!isTheme(name)) return err(`theme: unknown theme: ${name}. try: ${THEMES.join(', ')}`)
       setTheme(name)
       return out(`theme set to ${name}`)
+    },
+  },
+
+  intro: {
+    description: 'replay the intro',
+    run: (_args, ctx) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return [muted('the intro is off (reduced motion is on).')]
+      }
+      ctx.close()
+      replayIntro()
     },
   },
 

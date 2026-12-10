@@ -1,16 +1,47 @@
 import { preload } from '../hooks/useAsync'
-import { getContributions, getGuestbook, getPost, getPosts, getProject, getProjects } from './queries'
+import { projects } from '../content/projects'
+import { getContributions, getGuestbook, getPost, getPosts } from './queries'
 import { site } from './site'
+import type { Project } from './types'
 
 // Code-split pages: the same import() is used by React.lazy in App.tsx, so it only downloads once
 export const loadProjectDetail = () => import('../pages/ProjectDetail')
 export const loadPost = () => import('../pages/Post')
 
+// Images already fetched and decoded (or failed), so hovering a link again costs nothing
+const images = new Map<string, Promise<void>>()
+
+/** Downloads and decodes an image, so an <img> with the same src shows at once. Never throws. */
+function preloadImage(src: string): Promise<void> {
+  let p = images.get(src)
+  if (!p) {
+    const img = new Image()
+    img.decoding = 'async'
+    img.src = src
+    p = img.decode().catch(() => undefined)
+    images.set(src, p)
+  }
+  return p
+}
+
+const preloadImages = (srcs: (string | null | undefined)[]) =>
+  Promise.all([...new Set(srcs.filter((s): s is string => !!s))].map(preloadImage)).then(() => undefined)
+
+/** What a project page shows on arrival: the centred screenshot and the two peeking beside it */
+function firstScreen(p: Project | undefined): (string | null)[] {
+  if (!p) return []
+  const all = p.images.length ? p.images : [p.thumbnail]
+  return all.length > 1 ? [all[0], all[1], all[all.length - 1]] : all
+}
+
+/** Cards in view on arrival (up to two rows of three on a wide screen) */
+const FIRST_CARDS = 6
+
 /** Most a navigation waits for preloading before switching anyway (the page then shows its own loading line). */
 const MAX_WAIT = 2500
 
 /**
- * Loads what a page needs (its code and its data) into the cache.
+ * Loads what a page needs (its code, its data, and the images it shows on arrival) into the cache.
  * Keys match the useAsync keys the pages use, so they render straight from the cache.
  */
 export function preloadPath(pathname: string): Promise<void> {
@@ -23,9 +54,9 @@ export function preloadPath(pathname: string): Promise<void> {
       break
     case 'projects':
       if (slug) {
-        jobs.push(loadProjectDetail(), preload(`project:${slug}`, () => getProject(slug)))
+        jobs.push(loadProjectDetail(), preloadImages(firstScreen(projects.find((p) => p.slug === slug))))
       } else {
-        jobs.push(preload('projects', getProjects))
+        jobs.push(preloadImages(projects.slice(0, FIRST_CARDS).map((p) => p.thumbnail)))
       }
       break
     case 'blog':

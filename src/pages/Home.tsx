@@ -13,7 +13,8 @@ export default function Home() {
   return (
     <section className={styles.hero}>
       <h1 className={styles.name}>
-        {site.name}
+        {/* the load intro's name lands here (components/Intro) */}
+        <span data-intro-name>{site.name}</span>
         <Logo size={44} />
       </h1>
       <p className={styles.intro}>{site.intro}</p>

@@ -1,19 +1,23 @@
-// Mirrors supabase/schema.sql
+// Projects live in content/projects.ts; the rest mirrors supabase/schema.sql
+
+/** Which section of /projects it's listed under */
+export type ProjectKind = 'project' | 'commission'
 
 export type ProjectSummary = {
-  id: string
   slug: string
   title: string
   description: string
   thumbnail: string | null
   tags: string[]
+  kind: ProjectKind
 }
 
 export type Project = ProjectSummary & {
+  /** Screenshots for the scrolling strip at the top of the project page, in order */
+  images: string[]
   body: string | null
   live_url: string | null
   repo_url: string | null
-  created_at: string
 }
 
 export type PostSummary = {

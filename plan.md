@@ -129,7 +129,7 @@ Mount it once in the root layout so it persists across route changes.
 |---|---|
 | `/` (home) | Name in mono font + small logo mark, one-line intro ("hey there! i'm …"), path-style nav. Centered vertically, with the dot field fully visible. |
 | `/about` | Short bio, current role or school, skills and tools list (mono "tag" chips), GitHub contributions graph (from github-contributions-api.jogruber.de, no token), experience or education timeline, a link to the résumé PDF. |
-| `/projects` | Title `projects[N]`, then a 2-column grid of cards: thumbnail, `name ->`, one-line description. Each card links to a detail page or an external URL. Data comes from Supabase. |
+| `/projects` | Title `projects[N]`, then a 2-column grid of cards: thumbnail, `name ->`, one-line description. Each card links to a detail page or an external URL. Data comes from `src/content/projects.ts` (moved out of Supabase in December 2026). |
 | `/projects/:slug` *(optional)* | Long write-up, tech used, links (live / repo), image gallery. |
 | `/blog` | Title `blog[N]`, list of posts (date · title · reading time). |
 | `/blog/:slug` | Markdown-rendered post with syntax highlighting. |
@@ -179,22 +179,9 @@ These features make the site feel alive while keeping it minimal. **Core** items
 ## 5. Supabase
 
 ### Tables
-```sql
-create table projects (
-  id           uuid primary key default gen_random_uuid(),
-  slug         text unique not null,
-  title        text not null,
-  description  text not null,          -- one-liner for the card
-  body         text,                   -- markdown for the detail page
-  thumbnail    text,                   -- Supabase Storage public URL
-  tags         text[] default '{}',
-  live_url     text,
-  repo_url     text,
-  sort_order   int default 0,
-  published    boolean default true,
-  created_at   timestamptz default now()
-);
+Projects were a table here until December 2026; they now live in `src/content/projects.ts`.
 
+```sql
 create table posts (
   id           uuid primary key default gen_random_uuid(),
   slug         text unique not null,
@@ -217,11 +204,9 @@ create table messages (
 
 ### Row Level Security (required, because the anon key is public in the browser)
 ```sql
-alter table projects enable row level security;
 alter table posts    enable row level security;
 alter table messages enable row level security;
 
-create policy "public read projects" on projects for select using (published);
 create policy "public read posts"    on posts    for select using (published);
 create policy "anyone can send"      on messages for insert with check (true);
 -- no select/update/delete policies on messages, so only you (via the dashboard) can read them
@@ -271,7 +256,7 @@ $$;
 Call these from the frontend with `supabase.rpc("react", { slug })` and `supabase.rpc("bump_visitors")`. They're lightweight counters, not abuse-proof. That's fine for a portfolio.
 
 ### Storage
-- Public bucket `project-images` for thumbnails.
+- None. Project screenshots are files in `public/img/projects/<slug>/`.
 
 ### Client (`src/lib/supabase.ts`)
 ```ts
@@ -376,7 +361,7 @@ jofwee-portfolio/
 
 **Phase 4: Supabase**
 - [x] Create the project, tables, RLS policies and storage bucket (`supabase/schema.sql`, `supabase/seed.sql`)
-- [x] Projects list and detail pages from the database
+- [x] Projects list and detail pages (from the database at first; since December 2026 from `src/content/projects.ts`, split into projects and commissions)
 - [x] Blog list and post pages from the database
 - [x] Contact form inserting into `messages` (honeypot + minimum fill time against bots)
 
@@ -407,14 +392,14 @@ jofwee-portfolio/
 - [x] Post reactions + visitor counter (RPCs from §5) (`supabase/extras.sql`: run it in the SQL Editor)
 
 **Phase 8: Ship**
-- [ ] Deploy to Vercel, set environment variables, test the SPA routes
-- [ ] Lighthouse pass (target 90+ for performance and accessibility)
+- [x] Deploy to Vercel, set environment variables, test the SPA routes (direct loads of every route, 404s, headers, asset caching)
+- [ ] Lighthouse pass (target 90+ for performance and accessibility). First run, mobile: accessibility, best practices and SEO 100 everywhere; performance home 95 (desktop 100), about 94, projects 88, blog post 76. Fixes since: highlighter loads only for posts with code, database-only Supabase client (main script 593 → 391 KB), Supabase preconnect, font preloads and steady typed titles (layout shift: projects 0.195 → 0.007, project pages 0.18 → 0.002). Re-run on the live site after deploying
 
 ---
 
 ## 9. Content checklist (to gather)
-- [ ] Display name / handle and a one-line intro
-- [ ] Bio paragraph, skills list, résumé PDF
-- [ ] 4–8 projects: title, one-liner, screenshot, links
-- [ ] Social links: email, GitHub, LinkedIn, …
+- [x] Display name / handle and a one-line intro (draft in `site.ts`, marked TODO)
+- [ ] Bio paragraph, skills list, résumé PDF (résumé and skills done; the bio still has `[hobby]` placeholders)
+- [x] 4–8 projects: title, one-liner, screenshot, links (5 projects, 5 commissions)
+- [x] Social links: email, GitHub, LinkedIn, …
 - [ ] 1–2 starter blog posts (optional at launch)

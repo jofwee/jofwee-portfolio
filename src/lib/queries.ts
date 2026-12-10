@@ -5,32 +5,9 @@ import type {
   NewMessage,
   Post,
   PostSummary,
-  Project,
-  ProjectSummary,
 } from './types'
 
 const minutesToRead = (text: string) => Math.max(1, Math.round(text.split(/\s+/).length / 200))
-
-export async function getProjects(): Promise<ProjectSummary[]> {
-  const { data, error } = await db()
-    .from('projects')
-    .select('id, slug, title, description, thumbnail, tags')
-    .order('sort_order', { ascending: true })
-    .order('created_at', { ascending: false })
-  if (error) throw error
-  return data
-}
-
-/** Null when no published project has this slug. */
-export async function getProject(slug: string): Promise<Project | null> {
-  const { data, error } = await db()
-    .from('projects')
-    .select('id, slug, title, description, thumbnail, tags, body, live_url, repo_url, created_at')
-    .eq('slug', slug)
-    .maybeSingle()
-  if (error) throw error
-  return data
-}
 
 export async function getPosts(): Promise<PostSummary[]> {
   const { data, error } = await db()

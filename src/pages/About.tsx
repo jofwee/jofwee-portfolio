@@ -5,7 +5,7 @@ import { site } from '../lib/site'
 import styles from './About.module.css'
 
 export default function About() {
-  const { bio, currently, skills, timeline, resume } = site.about
+  const { bio, currently, skills, timeline, resume, photo } = site.about
 
   return (
     <>
@@ -15,20 +15,30 @@ export default function About() {
         <h2 id="bio" className={styles.heading}>
           bio
         </h2>
-        <div className={styles.bio}>
-          {bio.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-        <p className={styles.meta}>
-          <span className="muted">location:</span> {site.location}
-          {currently && (
-            <>
-              <br />
-              <span className="muted">currently:</span> {currently}
-            </>
+        <div className={photo ? styles.intro : undefined}>
+          <div>
+            <div className={styles.bio}>
+              {bio.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <p className={styles.meta}>
+              <span className="muted">location:</span> {site.location}
+              {currently && (
+                <>
+                  <br />
+                  <span className="muted">currently:</span> {currently}
+                </>
+              )}
+            </p>
+          </div>
+          {photo && (
+            <figure className={styles.photoFigure}>
+              <img className={styles.photo} src={photo} alt={site.about.photoAlt} width={640} height={800} decoding="async" />
+              <figcaption className={styles.photoCaption}>~/me.webp</figcaption>
+            </figure>
           )}
-        </p>
+        </div>
       </section>
 
       <section className={styles.section} aria-labelledby="skills">

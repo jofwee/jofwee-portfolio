@@ -33,6 +33,10 @@
   padding-block: var(--space-5) var(--space-6);
 }
 
+.wide {
+  padding-inline: clamp(var(--gutter), 4vw, 4rem); /* same edges as the header */
+}
+
 .mainHome {
   min-height: 100dvh;
 }
@@ -43,21 +47,6 @@
   outline: none;
 }
 
-/* Page enter: short fade + rise. Turned off by the reduced-motion rule in global.css. */
-.page {
-  animation: page-in 320ms var(--ease) both;
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 .skip {
   position: absolute;

@@ -1,5 +1,4 @@
 // Site-wide content you'll edit most often.
-// Lines marked TODO are placeholders: replace them with your own words.
 
 export type TimelineEntry = {
   dates: string
@@ -27,7 +26,6 @@ export const site = {
   status: 'open for commissions',
   /** GitHub username for the contributions graph on /about. Set to '' to hide it. */
   github: 'jofwee',
-  // TODO: replace the intro
   intro: "hey there! i'm jofwee. i like building things that are both functional and beautiful.",
 
   nav: [
@@ -39,13 +37,12 @@ export const site = {
   ],
 
   about: {
-    // TODO: replace the bio paragraphs
     bio: [
       "i'm jeoffrey, a computer science student from the philippines who builds web apps, desktop tools and the occasional machine learning experiment.",
       'i care about the small details: interfaces that feel quick, code that stays readable, and tools people actually want to use.',
-      "outside of code you'll find me [hobby], [hobby] and [hobby].",
+      "outside of code you'll find me playing music or video games.",
     ],
-    // TODO: optional "currently" line; set to '' to hide
+    // Optional "currently" line; set to '' to hide
     currently: 'building things for my internship and taking commissions on the side.',
 
     skills: [
@@ -56,29 +53,36 @@ export const site = {
       { group: 'workflow', items: ['git', 'github actions', 'playwright', 'automated testing', 'web scraping'] },
     ],
 
-    // Newest first. TODO: fill in the real details
+    // Newest first. Optional per entry: note (one line under it) and href (links the org)
     timeline: [
       {
-        dates: '20XX – present',
-        title: '[role] intern',
-        org: '[company]',
-        note: '[one line about what you work on]',
+        dates: '2026 – present',
+        title: 'data engineer intern',
+        org: 'xurpas, inc.',
       },
       {
-        dates: '20XX – present',
-        title: 'bs [degree]',
-        org: 'technological university of the philippines',
-        note: '[focus, org, honors, or thesis]',
+        dates: '2023 – present',
+        title: 'bs computer science',
+        org: 'technological university of the philippines – manila campus',
       },
       {
-        dates: '20XX – 20XX',
-        title: 'senior high school, [strand]',
-        org: '[school]',
+        dates: '2021 – 2023',
+        title: 'senior high school, stem',
+        org: 'saint francis of assisi college – las piñas campus',
+      },
+      {
+        dates: '2009 – 2021',
+        title: 'kinder – grade 10',
+        org: 'saint anthony of assisi school – las piñas campus',
       },
     ] as TimelineEntry[],
 
+    /** Photo beside the bio (4:5, in /public). Leave '' to hide it. */
+    photo: '/img/me.webp',
+    photoAlt: 'jeoffrey delos reyes, in glasses and a white shirt',
+
     /** Path to your résumé in /public, e.g. '/resume.pdf'. Leave '' to hide the link. */
-    resume: '',
+    resume: '/jeoffrey-delos-reyes-resume.pdf',
   },
 
   contact: {

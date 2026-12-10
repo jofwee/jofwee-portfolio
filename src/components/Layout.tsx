@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import DotField from './DotField'
 import Footer from './Footer'
+import LoadIntro from './Intro/LoadIntro'
+import { introPlaysOnLoad } from './Intro/events'
 import Logo from './Logo'
 import Nav from './Nav'
 import NavProgress from './NavProgress'
@@ -16,14 +18,22 @@ import styles from './Layout.module.css'
 export default function Layout() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  // Like the reference, the projects page spans the window (same edges as the header)
+  const isWide = pathname === '/projects'
+  // A project's page lays out its own columns, so its screenshot strip can span the window
+  const isBleed = /^\/projects\/[^/]+\/?$/.test(pathname)
   const mainRef = useRef<HTMLElement>(null)
   const lastPath = useRef(pathname)
+  // The page the site opened on, while the load intro is its entrance
+  const [introPath, setIntroPath] = useState(() => (introPlaysOnLoad() ? pathname : null))
+  if (introPath !== null && introPath !== pathname) setIntroPath(null)
 
   // Hovering or focusing a link starts loading that page
   useEffect(() => listenForIntent(), [])
 
-  // Text types in and boxes slide in as they scroll into view
-  useScrollReveal(mainRef, pathname)
+  // Text types in and boxes rise as they scroll into view. On page switches the on-screen
+  // text types in too (the page entrance); the page the site opened on is left to the load intro
+  useScrollReveal(mainRef, pathname, pathname !== introPath)
 
   // After client-side navigation, move focus to the new page so keyboard and
   // screen reader users start at the content instead of the old link.
@@ -36,6 +46,7 @@ export default function Layout() {
 
   return (
     <>
+      <LoadIntro />
       <NavProgress />
       <DotField page={pathname.split('/')[1] || 'home'} />
       <a href="#main" className={styles.skip}>
@@ -46,7 +57,7 @@ export default function Layout() {
         <header className={styles.header}>
           <Link to="/" className={styles.brand}>
             <Logo size={30} />
-            <span>{site.name}</span>
+            <span data-intro-name>{site.name}</span>
           </Link>
           <div className={styles.headerRight}>
             <Nav className={styles.nav} />
@@ -59,10 +70,18 @@ export default function Layout() {
         id="main"
         ref={mainRef}
         tabIndex={-1}
-        className={isHome ? styles.mainHome : `container ${styles.main}`}
+        className={
+          isHome
+            ? styles.mainHome
+            : isWide
+              ? `${styles.main} ${styles.wide}`
+              : isBleed
+                ? styles.main
+                : `container ${styles.main}`
+        }
       >
-        {/* key restarts the enter animation on every route change */}
-        <div key={pathname} className={styles.page}>
+        {/* key gives each page a fresh element, so its entrance (scroll reveal) runs on every switch */}
+        <div key={pathname}>
           <Outlet />
         </div>
       </main>

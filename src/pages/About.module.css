@@ -12,6 +12,45 @@
   gap: var(--space-3);
 }
 
+/* Bio beside the photo; the photo goes on top on narrow screens */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 13rem;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.photoFigure {
+  margin: 0;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.photoCaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .photoFigure {
+    order: -1;
+    width: 10rem;
+  }
+}
+
 .meta {
   margin-top: var(--space-4);
   font-family: var(--font-mono);

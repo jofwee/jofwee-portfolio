@@ -32,8 +32,56 @@
   margin-bottom: var(--space-5);
 }
 
-.hero {
-  width: 100%;
-  margin-bottom: var(--space-5);
-  border: 1px solid var(--border);
+.tagline {
+  margin-block: var(--space-2) var(--space-2);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Project page: title on the left, site/source links on the right (like the reference) */
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+
+.titleRow .links {
+  margin-bottom: 0;
+}
+
+/* Project page: previous/next within the same section */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.pagerLink {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+  align-content: start;
+  font-family: var(--font-mono);
+  color: var(--text-hi);
+  text-decoration: none;
+}
+
+.pagerNext {
+  text-align: right;
+}
+
+.pagerDir {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  transition: color var(--dur) var(--ease);
+}
+
+.pagerLink:hover .pagerDir,
+.pagerLink:focus-visible .pagerDir {
+  color: var(--accent-1);
 }

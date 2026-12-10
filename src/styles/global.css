@@ -216,3 +216,22 @@ kbd {
     transition: none !important;
   }
 }
+
+/* Load intro (components/Intro/LoadIntro.tsx): the real text waits, invisible, until the intro reveals it */
+::highlight(intro-hidden) {
+  color: transparent;
+  text-decoration-color: transparent;
+}
+
+/* No scrollbar while the load intro plays: the page is cut to the screen's height, so there's
+   nothing to scroll and no thumb to draw. overflow-y: scroll keeps the (empty) scrollbar track,
+   so the page is the same width as after the intro and nothing shifts sideways.
+   (Styling the thumb transparent didn't hold: Chrome rebuilds the scrollbar as the page grows.) */
+html[data-intro] {
+  overflow-y: scroll;
+}
+
+html[data-intro] body {
+  max-height: 100vh;
+  overflow: hidden;
+}
